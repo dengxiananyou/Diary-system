@@ -1,0 +1,10 @@
+<view class="container">
+  <view class="brand">
+    <text class="logo">🌿</text>
+    <text class="title">我的专属日记</text>
+    <text class="subtitle">记录每一份小确幸</text>
+  </view>
+  <view class="auth-box">
+    <button class="auth-btn" bindtap="login">开启日记之旅</button>
+  </view>
+</view>

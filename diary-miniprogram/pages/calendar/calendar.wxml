@@ -1,0 +1,56 @@
+<view class="calendar-page">
+  
+  <view class="calendar-header">
+    <view class="month-selector">
+      <text class="arrow" bindtap="prevMonth">〈</text>
+      <text class="current-month">{{currentYear}} 年 {{currentMonth}} 月</text>
+      <text class="arrow" bindtap="nextMonth">〉</text>
+    </view>
+    
+    <view class="weekdays">
+      <text class="weekday">日</text>
+      <text class="weekday">一</text>
+      <text class="weekday">二</text>
+      <text class="weekday">三</text>
+      <text class="weekday">四</text>
+      <text class="weekday">五</text>
+      <text class="weekday">六</text>
+    </view>
+    
+    <view class="days-grid">
+      <view class="day-cell empty" wx:for="{{emptyDays}}" wx:key="*this"></view>
+      
+      <view class="day-cell {{item.fullDate === selectedDate ? 'selected' : ''}}" 
+            wx:for="{{calendarDays}}" 
+            wx:key="day"
+            bindtap="selectDate" 
+            data-date="{{item.fullDate}}">
+        <text class="day-number">{{item.day}}</text>
+        <view class="dot" wx:if="{{item.hasDiary}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="diary-list-section">
+    <view class="section-title">
+      <text>{{selectedDate === today ? '今天' : selectedDate}} 的日记</text>
+    </view>
+
+    <view class="empty-state" wx:if="{{diariesForSelectedDate.length === 0}}">
+      <text class="empty-text">这一天没有写日记哦~</text>
+    </view>
+
+    <block wx:for="{{diariesForSelectedDate}}" wx:key="id">
+      <view class="diary-card" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="card-header">
+          <text class="title">{{item.title}}</text>
+          <text class="time-tag">{{item.mood}}</text>
+        </view>
+        <view class="card-body">
+          <text class="content-preview">{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+</view>

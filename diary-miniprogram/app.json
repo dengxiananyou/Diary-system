@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/index/index",
+    "pages/list/list",
+    "pages/publish/publish",
+    "pages/detail/detail",
+    "pages/search/search",
+    "pages/calendar/calendar",
+    "pages/mine/mine",
+    "pages/category/category",
+    "pages/statistics/statistics"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#12b8a6",
+    "navigationBarTitleText": "专属日记",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7fa"
+  },
+  "tabBar": {
+    "color": "#95a5a6",
+    "selectedColor": "#12b8a6",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/list/list",
+        "text": "日记",
+        "iconPath": "images/tabbar/list.png",
+        "selectedIconPath": "images/tabbar/list_active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

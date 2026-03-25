@@ -1,0 +1,43 @@
+<view class="container">
+  <input class="title-input" placeholder="日记标题 (可选)" bindinput="inputTitle" value="{{title}}" />
+  
+  <textarea class="content-textarea" placeholder="记录这一刻..." bindinput="inputContent" value="{{content}}" maxlength="-1"></textarea>
+
+  <view class="form-list">
+    <picker mode="date" value="{{diaryDate}}" bindchange="bindDateChange">
+      <view class="form-item">
+        <text class="label">📅 选择日期</text>
+        <text class="value">{{diaryDate}}</text>
+      </view>
+    </picker>
+
+    <picker bindchange="bindMoodChange" value="{{moodIndex}}" range="{{moodList}}">
+      <view class="form-item">
+        <text class="label">😊 今日心情</text>
+        <text class="value">{{moodList[moodIndex]}}</text>
+      </view>
+    </picker>
+
+    <picker bindchange="bindWeatherChange" value="{{weatherIndex}}" range="{{weatherList}}">
+      <view class="form-item">
+        <text class="label">☁️ 天气状况</text>
+        <text class="value">{{weatherList[weatherIndex]}}</text>
+      </view>
+    </picker>
+
+    <view class="tag-section">
+      <text class="label">🏷️ 标签库 (可多选)</text>
+      <view class="tag-group">
+        <view 
+          wx:for="{{tagLibrary}}" 
+          wx:key="*this" 
+          class="tag-pill {{selectedTags[item] ? 'active' : ''}}" 
+          bindtap="toggleTag" 
+          data-tag="{{item}}"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="submitDiary">保存日记</button>
+</view>

@@ -1,0 +1,20 @@
+<view style="padding: 30rpx; background: #f5f7fa; min-height: 100vh;">
+  <view style="background:#fff; padding:30rpx; border-radius:20rpx; margin-bottom:40rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.02);">
+    <text style="font-weight:bold; color: #2c3e50; margin-bottom:20rpx; display:block;">新增标签/分类</text>
+    <view style="display:flex;">
+      <input style="flex:1; background:#f8f9fa; height:80rpx; padding:0 24rpx; border-radius:12rpx;" placeholder="输入标签名..." value="{{newCategory}}" bindinput="onInput" />
+      <button style="width:140rpx; background:#12b8a6; color:#fff; height:80rpx; line-height:80rpx; margin-left:20rpx; padding:0; border-radius: 12rpx;" bindtap="addCategory">添加</button>
+    </view>
+  </view>
+
+  <view style="background:#fff; padding:30rpx; border-radius:20rpx; min-height: 400rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.02);">
+    <text style="font-weight:bold; color: #2c3e50; margin-bottom:30rpx; display:block;">我的标签库</text>
+    <view wx:if="{{categoryList.length === 0}}" style="text-align: center; color: #bdc3c7; margin-top: 60rpx;">还没有标签，快去添加吧~</view>
+    <view style="display:flex; flex-wrap:wrap; gap:20rpx;">
+      <view wx:for="{{categoryList}}" wx:key="*this" style="background:#e0f7f4; color:#12b8a6; padding:12rpx 24rpx; border-radius:30rpx; display:flex; align-items:center;">
+        <text style="font-size: 28rpx;"># {{item}}</text>
+        <icon type="clear" size="16" color="#ff7675" style="margin-left:16rpx; display: flex;" bindtap="deleteCategory" data-tag="{{item}}"></icon>
+      </view>
+    </view>
+  </view>
+</view>

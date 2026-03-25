@@ -1,0 +1,29 @@
+<view class="stats-container">
+  <view class="header-card">
+    <view class="greeting">你与专属日记相伴的时光</view>
+    <view class="total-days">已坚持 <text class="highlight">1</text> 天</view>
+  </view>
+
+  <view class="data-grid">
+    <view class="data-box">
+      <view class="icon">📝</view>
+      <view class="value">{{diaryCount}}</view>
+      <view class="label">累计日记</view>
+    </view>
+    <view class="data-box">
+      <view class="icon">☀️</view>
+      <view class="value">0</view>
+      <view class="label">晴天记录</view>
+    </view>
+    <view class="data-box">
+      <view class="icon">😊</view>
+      <view class="value">0</view>
+      <view class="label">开心时刻</view>
+    </view>
+    <view class="data-box">
+      <view class="icon">🏷️</view>
+      <view class="value">0</view>
+      <view class="label">使用标签</view>
+    </view>
+  </view>
+</view>

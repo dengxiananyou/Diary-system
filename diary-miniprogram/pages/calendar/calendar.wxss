@@ -1,0 +1,166 @@
+/* pages/calendar/calendar.wxss */
+page {
+  background-color: #f5f7fa;
+}
+
+.calendar-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 日历头部区域 */
+.calendar-header {
+  background-color: #ffffff;
+  padding: 40rpx 30rpx;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.03);
+}
+
+.month-selector {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+  padding: 0 40rpx;
+}
+
+.current-month {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #95a5a6;
+  padding: 10rpx 20rpx;
+}
+
+.weekdays {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.weekday {
+  font-size: 28rpx;
+  color: #bdc3c7;
+  width: 14.28%;
+  text-align: center;
+}
+
+/* 日期网格 (使用 CSS Grid 实现完美的 7 列布局) */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 20rpx;
+}
+
+.day-cell {
+  height: 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.day-number {
+  font-size: 32rpx;
+  color: #34495e;
+  font-weight: 500;
+  z-index: 2;
+}
+
+/* 选中状态的绿色圆圈 */
+.selected::before {
+  content: '';
+  position: absolute;
+  width: 70rpx;
+  height: 70rpx;
+  background-color: #07c160;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.selected .day-number {
+  color: #ffffff; /* 选中时文字变白 */
+}
+
+/* 打卡小圆点 */
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  background-color: #07c160;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 6rpx;
+}
+
+.selected .dot {
+  background-color: #ffffff; /* 选中时小圆点也变白 */
+}
+
+/* 下方日记列表区域 */
+.diary-list-section {
+  padding: 40rpx 30rpx;
+  flex: 1;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 30rpx;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 80rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #95a5a6;
+}
+
+/* 精简版的日记卡片 */
+.diary-card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.02);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.time-tag {
+  font-size: 24rpx;
+  color: #f57c00;
+  background-color: #fff3e0;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.content-preview {
+  font-size: 28rpx;
+  color: #7f8c8d;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

@@ -1,0 +1,22 @@
+<view class="detail-container">
+  <view class="paper-card">
+    <view class="header">
+      <view class="title">{{diary.title || '无题'}}</view>
+      <view class="date">{{diary.diaryDate || diary.createTime}}</view>
+    </view>
+
+    <view class="tags-row">
+      <view class="tag-item tag-mood" wx:if="{{diary.mood}}">心情：{{diary.mood}}</view>
+      <view class="tag-item tag-weather" wx:if="{{diary.weather}}">天气：{{diary.weather}}</view>
+      <view class="tag-item tag-custom" wx:if="{{diary.tags}}"># {{diary.tags}}</view>
+    </view>
+
+    <view class="content">
+      <text user-select="true">{{diary.content}}</text>
+    </view>
+  </view>
+
+  <view class="action-footer">
+    <button class="delete-btn" bindtap="handleDelete">删除此篇日记</button>
+  </view>
+</view>

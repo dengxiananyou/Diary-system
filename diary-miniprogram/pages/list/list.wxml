@@ -1,0 +1,30 @@
+<view class="list-container">
+  <block wx:if="{{diaryList.length > 0}}">
+    <view class="diary-card" wx:for="{{diaryList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="card-header">
+        <text class="diary-title">{{item.title || '无题'}}</text>
+        <text class="diary-date">{{item.diaryDate || '未知日期'}}</text>
+      </view>
+      
+      <view class="card-body">
+        <text class="diary-content">{{item.content}}</text>
+      </view>
+      
+      <view class="card-footer">
+        <view class="badge badge-mood" wx:if="{{item.mood}}">{{item.mood}}</view>
+        <view class="badge badge-weather" wx:if="{{item.weather}}">{{item.weather}}</view>
+        <view class="badge badge-tag" wx:if="{{item.tags}}"># {{item.tags}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-icon">📝</view>
+    <text class="empty-text">这里空空如也，快去记录生活吧！</text>
+    <button class="go-publish-btn" bindtap="goToPublish">写第一篇日记</button>
+  </view>
+
+  <view class="floating-publish-btn" bindtap="goToPublish">
+    <text class="plus-icon">+</text>
+  </view>
+</view>

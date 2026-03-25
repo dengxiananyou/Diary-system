@@ -1,0 +1,8 @@
+<view style="padding: 100rpx 60rpx;">
+  <view style="font-size: 50rpx; font-weight: bold; color: #12b8a6; margin-bottom: 80rpx; text-align: center;">注册新账号</view>
+  
+  <input style="background: #f5f7fa; padding: 30rpx; border-radius: 16rpx; margin-bottom: 40rpx;" placeholder="设置你的账号" bindinput="inputUsername" />
+  <input style="background: #f5f7fa; padding: 30rpx; border-radius: 16rpx; margin-bottom: 60rpx;" placeholder="设置你的密码" password="true" bindinput="inputPassword" />
+  
+  <button style="background: #12b8a6; color: white; border-radius: 50rpx; width: 100%;" bindtap="handleRegister">注 册</button>
+</view>

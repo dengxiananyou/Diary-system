@@ -1,0 +1,38 @@
+<view class="search-page">
+  
+  <view class="search-header">
+    <view class="search-bar">
+      <icon class="search-icon" type="search" size="18" color="#999999"></icon>
+      <input class="search-input" placeholder="搜索日记标题或正文..." value="{{keyword}}" bindinput="onInput" auto-focus="true" />
+      <icon class="clear-icon" type="clear" size="18" color="#cccccc" wx:if="{{keyword.length > 0}}" bindtap="clearSearch"></icon>
+    </view>
+    <text class="cancel-btn" bindtap="goBack">取消</text>
+  </view>
+
+  <view class="result-container">
+    
+    <view class="empty-state" wx:if="{{hasSearched && searchResults.length === 0}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">没有找到包含 "{{keyword}}" 的日记</text>
+    </view>
+
+    <block wx:for="{{searchResults}}" wx:key="id">
+      <view class="diary-card" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="card-header">
+          <text class="title">{{item.title}}</text>
+        </view>
+        <view class="card-body">
+          <text class="content-preview">{{item.content}}</text>
+        </view>
+        <view class="card-footer">
+          <text class="date">{{item.dateString}}</text>
+          <view class="tags-group">
+            <text class="tag mood-tag">😊 {{item.mood}}</text>
+            <text class="tag weather-tag">⛅ {{item.weather}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+</view>

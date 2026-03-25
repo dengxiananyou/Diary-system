@@ -1,0 +1,102 @@
+page {
+  background-color: #f5f7fa;
+}
+
+.list-container {
+  padding: 30rpx;
+  padding-bottom: 150rpx; /* 底部留空，防止悬浮按钮遮挡内容 */
+}
+
+/* 日记卡片样式 */
+.diary-card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.diary-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.diary-date {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.diary-content {
+  font-size: 30rpx;
+  color: #666666;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+}
+
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.badge {
+  font-size: 24rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+.badge-mood { background-color: #fff8e6; color: #e6a23c; }
+.badge-weather { background-color: #ecf5ff; color: #409eff; }
+.badge-tag { background-color: #e8f8f6; color: #12b8a6; }
+
+/* 空状态样式 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+
+.empty-icon { font-size: 100rpx; margin-bottom: 30rpx; }
+.empty-text { font-size: 30rpx; color: #999; margin-bottom: 50rpx; }
+.go-publish-btn {
+  background-color: #12b8a6;
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 0 60rpx;
+}
+
+/* 右下角悬浮发布按钮 */
+.floating-publish-btn {
+  position: fixed;
+  bottom: 60rpx;
+  right: 40rpx;
+  width: 110rpx;
+  height: 110rpx;
+  background-color: #12b8a6;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8rpx 20rpx rgba(18, 184, 166, 0.4);
+  z-index: 100;
+}
+
+.plus-icon {
+  color: #ffffff;
+  font-size: 70rpx;
+  font-weight: 300;
+  margin-top: -8rpx;
+}

@@ -1,0 +1,9 @@
+<view style="padding: 100rpx 60rpx;">
+  <view style="font-size: 50rpx; font-weight: bold; color: #12b8a6; margin-bottom: 80rpx; text-align: center;">专属日记登录</view>
+  
+  <input style="background: #f5f7fa; padding: 30rpx; border-radius: 16rpx; margin-bottom: 40rpx;" placeholder="请输入账号" bindinput="inputUsername" />
+  <input style="background: #f5f7fa; padding: 30rpx; border-radius: 16rpx; margin-bottom: 60rpx;" placeholder="请输入密码" password="true" bindinput="inputPassword" />
+  
+  <button style="background: #12b8a6; color: white; border-radius: 50rpx; width: 100%; margin-bottom: 40rpx;" bindtap="handleLogin">登 录</button>
+  <view style="text-align: center; color: #95a5a6; font-size: 28rpx;" bindtap="goToRegister">没有账号？点击注册</view>
+</view>

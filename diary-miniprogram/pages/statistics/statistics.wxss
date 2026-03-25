@@ -1,0 +1,68 @@
+page {
+  background-color: #f5f7fa;
+}
+
+.stats-container {
+  padding: 40rpx;
+}
+
+.header-card {
+  background-color: #12b8a6;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  color: white;
+  margin-bottom: 40rpx;
+  box-shadow: 0 10rpx 20rpx rgba(18, 184, 166, 0.2);
+}
+
+.greeting {
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.9;
+}
+
+.total-days {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.highlight {
+  font-size: 80rpx;
+  margin: 0 10rpx;
+  color: #fff8e6;
+}
+
+.data-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30rpx;
+}
+
+.data-box {
+  background-color: white;
+  width: calc(50% - 15rpx);
+  border-radius: 20rpx;
+  padding: 40rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.02);
+}
+
+.icon {
+  font-size: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #999;
+}

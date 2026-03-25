@@ -1,0 +1,41 @@
+<view class="mine-container">
+  <view class="header-bg">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar || '/images/tabbar/mine_active.png'}}"></image>
+      <text class="nickname">{{userInfo.nickname || '日记主人'}}</text>
+    </view>
+  </view>
+
+  <view class="data-card">
+    <view class="data-item" bindtap="goToStats">
+      <text class="data-num">{{diaryCount}}</text>
+      <text class="data-label">日记总数</text>
+    </view>
+    <view class="divider"></view>
+    <view class="data-item">
+      <text class="data-num">{{runningDays}}</text>
+      <text class="data-label">安全天数</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToStats">
+      <text class="menu-text">📊 我的数据统计</text>
+      <text class="arrow">></text>
+    </view>
+    
+    <view class="menu-item" bindtap="goToCategory">
+      <text class="menu-text">🏷️ 我的标签管理</text>
+      <text class="arrow">></text>
+    </view>
+    
+    <view class="menu-item" bindtap="handleClearData">
+      <text class="menu-text">🗑️ 清空测试数据</text>
+      <text class="arrow">></text>
+    </view>
+  </view>
+
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

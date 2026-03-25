@@ -1,0 +1,12 @@
+# 后端忽略
+*/target/
+*/.idea/
+*.iml
+*/.mvn/
+
+# 前端忽略
+*/node_modules/
+*/dist/
+*/miniprogram_npm/
+.DS_Store
+
