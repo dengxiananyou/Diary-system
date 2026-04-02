@@ -1,19 +1,62 @@
-// pages/search/search.js
+let searchTimer = null; // 用于防抖的定时器
+
 Page({
   data: {
     keyword: '',
     searchResults: [],
-    hasSearched: false // 标记是否开始搜索了，用来控制“没找到”的提示显示
+    hasSearched: false // 是否已经进行过搜索
   },
 
-  // 1. 监听输入框的文字变化 (实现实时搜索)
+  // 1. 监听输入框内容变化
   onInput(e) {
-    const kw = e.detail.value;
-    this.setData({ keyword: kw });
-    this.executeSearch(kw);
+    const keyword = e.detail.value.trim();
+    this.setData({ keyword });
+
+    // 如果把搜索框清空了，直接清空结果
+    if (!keyword) {
+      this.setData({ searchResults: [], hasSearched: false });
+      return;
+    }
+
+    // 防抖逻辑：清除上一次的定时器，重新计时 500 毫秒
+    if (searchTimer) clearTimeout(searchTimer);
+    
+    searchTimer = setTimeout(() => {
+      this.performSearch(keyword);
+    }, 500); // 停顿 0.5 秒后才执行查询
   },
 
-  // 2. 点击右侧的 X 清空搜索框
+  // 2. 真正去后端查询数据的函数
+  performSearch(keyword) {
+    const userId = wx.getStorageSync('userId');
+    if (!userId) return;
+
+    wx.showNavigationBarLoading();
+    
+    wx.request({
+      url: `http://localhost:8080/api/diary/search?userId=${userId}&keyword=${keyword}`,
+      method: 'GET',
+      success: (res) => {
+        if (res.data.code === 200) {
+          // 适配你 WXML 里的 item.dateString
+          let results = res.data.data.map(item => {
+            item.dateString = item.diaryDate; 
+            return item;
+          });
+          
+          this.setData({
+            searchResults: results,
+            hasSearched: true
+          });
+        }
+      },
+      complete: () => {
+        wx.hideNavigationBarLoading();
+      }
+    });
+  },
+
+  // 3. 点击 X 清空搜索框
   clearSearch() {
     this.setData({
       keyword: '',
@@ -22,39 +65,16 @@ Page({
     });
   },
 
-  // 3. 执行搜索的核心算法
-  executeSearch(keyword) {
-    // 如果关键字为空，直接清空结果
-    if (!keyword.trim()) {
-      this.setData({ searchResults: [], hasSearched: false });
-      return;
-    }
-
-    // 从本地缓存拿出所有日记
-    const allDiaries = wx.getStorageSync('myDiaries') || [];
-    
-    // JS 数组的 filter 方法：保留符合条件的元素
-    const results = allDiaries.filter(diary => {
-      // 如果标题包含了关键字，或者正文包含了关键字，就把它挑出来
-      return diary.title.includes(keyword) || diary.content.includes(keyword);
-    });
-
-    this.setData({
-      searchResults: results,
-      hasSearched: true
-    });
+  // 4. 点击取消返回上一页
+  goBack() {
+    wx.navigateBack();
   },
 
-  // 点击结果卡片，跳转到详情页
+  // 5. 点击卡片跳转到详情
   goToDetail(e) {
     const diaryId = e.currentTarget.dataset.id;
     wx.navigateTo({
       url: `/pages/detail/detail?id=${diaryId}`
     });
-  },
-
-  // 点击取消，返回上一页
-  goBack() {
-    wx.navigateBack();
   }
-});
+})

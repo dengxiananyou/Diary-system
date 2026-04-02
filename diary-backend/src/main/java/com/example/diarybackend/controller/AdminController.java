@@ -14,21 +14,20 @@ public class AdminController {
     @Autowired private UserMapper userMapper;
     @Autowired private DiaryMapper diaryMapper;
 
-    // 在 AdminController.java 中
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
         // 1. 获取用户总数
         int userCount = userMapper.countAll();
 
-        // 2. 获取日记总数 (或者使用 diaryMapper.findAll().size())
+        // 2. 获取日记总数
         int diaryCount = diaryMapper.findAll().size();
 
-        // 关键：这里的 key 名 ("userCount", "diaryCount") 必须和 HTML 里的 ${...} 一样
         model.addAttribute("userCount", userCount);
         model.addAttribute("diaryCount", diaryCount);
 
         return "admin/dashboard";
     }
+
     @GetMapping("/users")
     public String userList(Model model) {
         model.addAttribute("users", userMapper.findAll());
@@ -37,7 +36,8 @@ public class AdminController {
 
     @GetMapping("/diaries")
     public String diaryList(Model model) {
-        model.addAttribute("diaries", diaryMapper.findAll());
+        // 🌟 关键修改：换成带昵称的连表查询方法
+        model.addAttribute("diaries", diaryMapper.findAllWithNickname());
         return "admin/diaries";
     }
 
@@ -45,5 +45,12 @@ public class AdminController {
     public String deleteDiary(@PathVariable Long id) {
         diaryMapper.deleteById(id);
         return "redirect:/admin/diaries";
+    }
+
+    @GetMapping("/user-diaries")
+    public String userDiariesList(@RequestParam Long userId, Model model) {
+        // 🌟 关键修改：查看单人日记时，也换成带昵称的连表查询方法
+        model.addAttribute("diaries", diaryMapper.findByUserIdWithNickname(userId));
+        return "admin/diaries";
     }
 }

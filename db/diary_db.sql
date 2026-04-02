@@ -11,7 +11,7 @@
  Target Server Version : 50726 (5.7.26)
  File Encoding         : 65001
 
- Date: 25/03/2026 14:31:54
+ Date: 03/04/2026 07:47:20
 */
 
 SET NAMES utf8mb4;
@@ -33,12 +33,14 @@ CREATE TABLE `diary`  (
   `diary_date` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `user_id`(`user_id`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = MyISAM AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of diary
 -- ----------------------------
 INSERT INTO `diary` VALUES (1, 1, '请问大飒飒的', '郁闷', '雨', '生活', '2026-03-24 16:06:07', '士大夫', '2026-03-24');
+INSERT INTO `diary` VALUES (2, 1, '为十大高手为他', '平静', '晴', '', '2026-04-01 14:12:19', '的法国队', '2026-04-01');
+INSERT INTO `diary` VALUES (3, 2, 's士大夫微软商店为显示', '开心', '晴', '', '2026-04-01 16:02:08', 'ffffff', '2026-04-01');
 
 -- ----------------------------
 -- Table structure for user
@@ -53,11 +55,12 @@ CREATE TABLE `user`  (
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `username`(`username`) USING BTREE
-) ENGINE = MyISAM AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
+) ENGINE = MyISAM AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES (1, '23', 'qwer', '日记主人110', 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0', '2026-03-24 15:40:22');
+INSERT INTO `user` VALUES (1, '23', 'qwer', '33', 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0', '2026-03-24 15:40:22');
+INSERT INTO `user` VALUES (2, 'sdf', 'qwer', 'tt', 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0', '2026-04-01 16:01:46');
 
 SET FOREIGN_KEY_CHECKS = 1;

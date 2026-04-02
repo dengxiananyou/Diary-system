@@ -7,6 +7,56 @@ page {
   padding-bottom: 150rpx; /* 底部留空，防止悬浮按钮遮挡内容 */
 }
 
+/* --- 🌟 新增：顶部工具栏样式 --- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx; /* 与下方卡片拉开距离 */
+}
+
+/* 搜索框假输入样式 */
+.search-box {
+  flex: 1; /* 占据左侧剩余空间 */
+  height: 76rpx;
+  background-color: #ffffff;
+  border-radius: 38rpx; /* 大圆角 */
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  margin-right: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.03); /* 轻微立体感 */
+}
+
+.search-icon {
+  font-size: 30rpx;
+  color: #999999;
+  margin-right: 12rpx;
+}
+
+.search-placeholder {
+  font-size: 28rpx;
+  color: #aaaaaa;
+}
+
+/* 右侧日历按钮 */
+.calendar-btn {
+  width: 76rpx;
+  height: 76rpx;
+  background-color: #ffffff;
+  border-radius: 50%; /* 圆形按钮 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.03);
+}
+
+.calendar-icon {
+  font-size: 36rpx;
+  margin-top: -4rpx; /* 微调 Emoji 垂直居中 */
+}
+/* -------------------------- */
+
 /* 日记卡片样式 */
 .diary-card {
   background-color: #ffffff;

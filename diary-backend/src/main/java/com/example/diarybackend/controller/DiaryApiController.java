@@ -58,4 +58,16 @@ public class DiaryApiController {
         res.put("msg", "删除成功");
         return res;
     }
+    @GetMapping("/search")
+    public Map<String, Object> searchDiary(Long userId, String keyword) {
+        Map<String, Object> res = new HashMap<>();
+
+        // 调用我们刚刚写好的 Mapper 方法
+        List<Diary> diaries = diaryMapper.searchDiaries(userId, keyword);
+
+        res.put("code", 200);
+        res.put("msg", "查询成功");
+        res.put("data", diaries);
+        return res;
+    }
 }

@@ -24,5 +24,8 @@ public interface UserMapper {
     @Select("SELECT COUNT(*) FROM user")
     int countAll();
 
+    @Update("UPDATE user SET nickname = #{nickname} WHERE id = #{id}")
+    int updateNickname(@Param("id") Long id, @Param("nickname") String nickname);
+
     void updateNickname(long l, String newNickname);
 }

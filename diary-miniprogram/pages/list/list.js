@@ -82,5 +82,25 @@ Page({
     wx.navigateTo({
       url: '/pages/publish/publish'
     });
+  },
+
+  // --- 🌟 新增：跳转逻辑 ---
+  
+  /**
+   * 跳转到搜索页
+   */
+  goToSearch() {
+    wx.navigateTo({
+      url: '/pages/search/search'
+    });
+  },
+
+  /**
+   * 跳转到日历页
+   */
+  goToCalendar() {
+    wx.navigateTo({
+      url: '/pages/calendar/calendar'
+    });
   }
 })

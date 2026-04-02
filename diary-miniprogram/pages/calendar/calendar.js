@@ -18,20 +18,46 @@ Page({
     const month = date.getMonth() + 1;
     const todayStr = this.formatDate(year, month, date.getDate());
 
-    // 2. 加载所有的日记
-    const diaries = wx.getStorageSync('myDiaries') || [];
-
     this.setData({
       currentYear: year,
       currentMonth: month,
       today: todayStr,
-      selectedDate: todayStr, // 默认选中今天
-      allDiaries: diaries
+      selectedDate: todayStr // 默认选中今天
     });
 
-    // 3. 生成日历并过滤当天的日记
-    this.generateCalendar(year, month);
-    this.filterDiariesByDate(todayStr);
+    // 2. 从后端数据库拉取所有的日记
+    this.fetchAllDiaries();
+  },
+
+  // --- 新增：从后端拉取数据的函数 ---
+  fetchAllDiaries() {
+    const userId = wx.getStorageSync('userId');
+    if (!userId) return;
+
+    wx.showNavigationBarLoading();
+
+    wx.request({
+      url: `http://localhost:8080/api/diary/list?userId=${userId}`,
+      method: 'GET',
+      success: (res) => {
+        if (res.data.code === 200) {
+          // 适配字段：把后端的 diaryDate 赋值给 dateString，这样你后面的算法就不用改了
+          const diaries = res.data.data.map(item => {
+            item.dateString = item.diaryDate;
+            return item;
+          });
+
+          this.setData({ allDiaries: diaries });
+
+          // 3. 数据拉取成功后，再生成日历并过滤当天的日记
+          this.generateCalendar(this.data.currentYear, this.data.currentMonth);
+          this.filterDiariesByDate(this.data.selectedDate);
+        }
+      },
+      complete: () => {
+        wx.hideNavigationBarLoading();
+      }
+    });
   },
 
   // 核心算法：生成日历网格

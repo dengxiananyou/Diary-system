@@ -1,4 +1,15 @@
 <view class="list-container">
+  
+  <view class="top-bar">
+    <view class="search-box" bindtap="goToSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索日记...</text>
+    </view>
+    <view class="calendar-btn" bindtap="goToCalendar">
+      <text class="calendar-icon">📅</text>
+    </view>
+  </view>
+
   <block wx:if="{{diaryList.length > 0}}">
     <view class="diary-card" wx:for="{{diaryList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
       <view class="card-header">

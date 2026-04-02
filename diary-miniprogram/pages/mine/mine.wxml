@@ -2,7 +2,10 @@
   <view class="header-bg">
     <view class="user-info">
       <image class="avatar" src="{{userInfo.avatar || '/images/tabbar/mine_active.png'}}"></image>
-      <text class="nickname">{{userInfo.nickname || '日记主人'}}</text>
+      <view class="nickname-box" bindtap="editNickname">
+        <text class="nickname">{{userInfo.nickname || '日记主人'}}</text>
+        <text class="edit-icon">✎</text>
+      </view>
     </view>
   </view>
 
@@ -14,7 +17,7 @@
     <view class="divider"></view>
     <view class="data-item">
       <text class="data-num">{{runningDays}}</text>
-      <text class="data-label">安全天数</text>
+      <text class="data-label">记录天数</text>
     </view>
   </view>
 
